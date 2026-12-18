@@ -104,7 +104,7 @@ test('full study backup includes validated progress and project notes',()=>{
  assert.ok(directory.includes('expert-sync-engineering-study'));
  assert.ok(directory.includes('expert-sync-project-notes-v1-'));
  assert.ok(directory.includes('note.length>10000'));
- assert.ok(directory.includes('Existing progress and project notes for all seven branches will be replaced. Version 2 also replaces quiz scores.'));
+ assert.ok(directory.includes('Existing progress and project notes for all seven branches will be replaced. Versions 2 and 3 also replace quiz scores; version 3 replaces readiness ratings.'));
 });
 
 test('personal study summary is downloadable and not presented as a certificate',()=>{
@@ -134,13 +134,13 @@ test('latest knowledge-check scores save locally and appear in directory',()=>{
  const scripts=[...quiz.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 });
 
-test('full study backup v2 includes quiz scores and restores v1 files',()=>{
- assert.ok(directory.includes('version:2,exportedAt:'));
+test('full study backup v3 includes quiz scores and restores older files',()=>{
+ assert.ok(directory.includes('version:3,exportedAt:'));
  assert.ok(directory.includes('scores[id]={score:saved.score}'));
- assert.ok(directory.includes('![1,2].includes(data.version)'));
- assert.ok(directory.includes('data.version===2&&!validKeys(data.scores)'));
+ assert.ok(directory.includes('![1,2,3].includes(data.version)'));
+ assert.ok(directory.includes('data.version>=2&&!validKeys(data.scores)'));
  assert.ok(directory.includes('localStorage.removeItem("expert-sync-quiz-score-v1-"+id)'));
- assert.ok(directory.includes('if(data.version===2){if(prepared[id].score===null)'));
+ assert.ok(directory.includes('if(data.version>=2){if(prepared[id].score===null)'));
 });
 
 test('downloadable study summary includes latest knowledge-check scores',()=>{
@@ -222,4 +222,20 @@ test('all seven engineering pathways offer a structured downloadable project rep
  for(const heading of ['EXECUTIVE SUMMARY','PROBLEM STATEMENT AND OBJECTIVES','SYSTEM ARCHITECTURE / BLOCK DIAGRAM','ASSUMPTIONS AND DESIGN CALCULATIONS','METHODOLOGY / IMPLEMENTATION','TEST PLAN AND SAFETY','RESULTS AND DISCUSSION','LIMITATIONS AND IMPROVEMENTS','REFERENCES AND APPENDICES'])assert.ok(pathway.includes(heading),'missing report section: '+heading);
  assert.ok(pathway.includes('Verify all technical values and applicable standards independently'));
  assert.ok(pathway.includes('id="report-status"'));
+});
+
+test('each pathway offers a locally saved five-part project readiness scorecard',()=>{
+ const pathway=fs.readFileSync('engineering-pathway.html','utf8');
+ assert.ok(pathway.includes('id="readiness-title"'));
+ assert.ok(pathway.includes('expert-sync-project-readiness-v1-'));
+ for(const key of ['problem','design','build','test','evidence'])assert.ok(pathway.includes('data-readiness="'+key+'"'));
+ assert.ok(pathway.includes('id="download-readiness"'));
+});
+test('full study backup v3 preserves readiness ratings and accepts v1 and v2',()=>{
+ assert.ok(directory.includes('version:3,exportedAt:'));
+ assert.ok(directory.includes('progress,notes,scores,readiness'));
+ assert.ok(directory.includes('data.version===3&&!validKeys(data.readiness)'));
+ assert.ok(directory.includes('[1,2,3].includes(data.version)'));
+ assert.ok(directory.includes('expert-sync-project-readiness-v1-'));
+ assert.ok(directory.includes('data.version>=2?data.scores[id]:null'));
 });
