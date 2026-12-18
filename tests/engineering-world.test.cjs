@@ -104,7 +104,7 @@ test('full study backup includes validated progress and project notes',()=>{
  assert.ok(directory.includes('expert-sync-engineering-study'));
  assert.ok(directory.includes('expert-sync-project-notes-v1-'));
  assert.ok(directory.includes('note.length>10000'));
- assert.ok(directory.includes('Existing progress and project notes for all seven branches will be replaced. Version 2 also replaces quiz scores.'));
+ assert.ok(directory.includes('Existing progress and project notes for all seven branches will be replaced. Versions 2 and 3 also replace quiz scores; version 3 replaces readiness ratings.'));
 });
 
 test('personal study summary is downloadable and not presented as a certificate',()=>{
@@ -135,7 +135,7 @@ test('latest knowledge-check scores save locally and appear in directory',()=>{
 });
 
 test('full study backup v2 includes quiz scores and restores v1 files',()=>{
- assert.ok(directory.includes('version:2,exportedAt:'));
+ assert.ok(directory.includes('version:3,exportedAt:'));
  assert.ok(directory.includes('scores[id]={score:saved.score}'));
  assert.ok(directory.includes('![1,2].includes(data.version)'));
  assert.ok(directory.includes('data.version===2&&!validKeys(data.scores)'));
@@ -233,7 +233,7 @@ test('each pathway offers a locally saved five-part project readiness scorecard'
 });
 test('full study backup v3 preserves readiness ratings and accepts v1 and v2',()=>{
  assert.ok(directory.includes('version:3,exportedAt:'));
- assert.ok(directory.includes('payload.readiness=readiness'));
+ assert.ok(directory.includes('progress,notes,scores,readiness'));
  assert.ok(directory.includes('data.version===3&&!validKeys(data.readiness)'));
  assert.ok(directory.includes('[1,2,3].includes(data.version)'));
  assert.ok(directory.includes('expert-sync-project-readiness-v1-'));\n assert.ok(directory.includes('data.version>=2?data.scores[id]:null'));
