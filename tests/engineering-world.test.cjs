@@ -251,3 +251,20 @@ test('all engineering pathways offer a downloadable presentation and branch-spec
  assert.ok(pathway.includes('evidenceKey="expert-sync-project-evidence-v1-"+id'));
  assert.ok(pathway.includes('This is not a formal assessment'));
 });
+
+test('EEE pathway provides validated browser-local PV, boost and efficiency calculators',()=>{
+ const pathway=fs.readFileSync('engineering-pathway.html','utf8');
+ assert.ok(pathway.includes('id="eee-calculation-lab"'));
+ assert.ok(pathway.includes('id="pv-irradiance"'));
+ assert.ok(pathway.includes('id="pv-area"'));
+ assert.ok(pathway.includes('id="pv-efficiency"'));
+ assert.ok(pathway.includes('g*a*e/100'));
+ assert.ok(pathway.includes('id="boost-input"'));
+ assert.ok(pathway.includes('vin/(1-d/100)'));
+ assert.ok(pathway.includes('id="eff-input"'));
+ assert.ok(pathway.includes('pout/pin*100'));
+ assert.ok(pathway.includes('above 100%; check measurements'));
+ assert.ok(pathway.includes('uniform irradiance'));
+ assert.ok(pathway.includes('component ratings, ripple, thermal limits'));
+ assert.ok(pathway.includes('if(id==="eee")'));
+});
