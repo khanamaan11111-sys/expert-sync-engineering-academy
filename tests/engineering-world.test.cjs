@@ -236,5 +236,5 @@ test('full study backup v3 preserves readiness ratings and accepts v1 and v2',()
  assert.ok(directory.includes('payload.readiness=readiness'));
  assert.ok(directory.includes('data.version===3&&!validKeys(data.readiness)'));
  assert.ok(directory.includes('[1,2,3].includes(data.version)'));
- assert.ok(directory.includes('expert-sync-project-readiness-v1-'));
+ assert.ok(directory.includes('expert-sync-project-readiness-v1-'));\n assert.ok(directory.includes('data.version>=2?data.scores[id]:null'));
 });
