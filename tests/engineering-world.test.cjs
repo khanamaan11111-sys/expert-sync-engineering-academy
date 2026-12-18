@@ -223,3 +223,18 @@ test('all seven engineering pathways offer a structured downloadable project rep
  assert.ok(pathway.includes('Verify all technical values and applicable standards independently'));
  assert.ok(pathway.includes('id="report-status"'));
 });
+
+test('each pathway offers a locally saved five-part project readiness scorecard',()=>{
+ const pathway=fs.readFileSync('engineering-pathway.html','utf8');
+ assert.ok(pathway.includes('id="readiness-title"'));
+ assert.ok(pathway.includes('expert-sync-project-readiness-v1-'));
+ for(const key of ['problem','design','build','test','evidence'])assert.ok(pathway.includes('data-readiness="'+key+'"'));
+ assert.ok(pathway.includes('id="download-readiness"'));
+});
+test('full study backup v3 preserves readiness ratings and accepts v1 and v2',()=>{
+ assert.ok(directory.includes('version:3,exportedAt:'));
+ assert.ok(directory.includes('payload.readiness=readiness'));
+ assert.ok(directory.includes('data.version===3&&!validKeys(data.readiness)'));
+ assert.ok(directory.includes('[1,2,3].includes(data.version)'));
+ assert.ok(directory.includes('expert-sync-project-readiness-v1-'));
+});
