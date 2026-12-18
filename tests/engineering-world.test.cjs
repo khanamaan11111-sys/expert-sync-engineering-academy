@@ -213,3 +213,14 @@ test('branch pathway exports a self-reported project portfolio',()=>{
  const scripts=[...pathway.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
  for(const [,script] of scripts)assert.doesNotThrow(()=>new vm.Script(script));
 });
+
+test('branch project evidence link is validated, browser-local and included in portfolio',()=>{
+ const pathway=fs.readFileSync('engineering-pathway.html','utf8');
+ assert.ok(pathway.includes('id="evidence-link" type="url"'));
+ assert.ok(pathway.includes('expert-sync-project-evidence-v1-'));
+ assert.ok(pathway.includes('["http:","https:"]'));
+ assert.ok(pathway.includes('"PROJECT EVIDENCE LINK"'));
+ assert.ok(pathway.includes('Do not paste passwords or private access links.'));
+ const scripts=[...pathway.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
+ for(const [,script] of scripts)assert.doesNotThrow(()=>new vm.Script(script));
+});
