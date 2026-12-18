@@ -280,3 +280,16 @@ test('EEE calculation laboratory includes validated single and three-phase AC po
  assert.ok(pathway.includes('power factor from 0 to 1'));
  assert.ok(pathway.includes('if(id==="eee")'));
 });
+
+test("EEE laboratory includes validated Ohm's law and DC power calculators",()=>{
+ const pathway=fs.readFileSync("engineering-pathway.html","utf8");
+ for(const id of ["ohm-current","ohm-resistance","ohm-voltage-result","ohm-v-input","ohm-r-input","ohm-current-result","dc-voltage","dc-current","dc-power-result"])assert.ok(pathway.includes('id="'+id+'"'));
+ assert.ok(pathway.includes("function calculateOhmVoltage()"));
+ assert.ok(pathway.includes("(i*r).toFixed(2)"));
+ assert.ok(pathway.includes("function calculateOhmCurrent()"));
+ assert.ok(pathway.includes("(v/r).toFixed(4)"));
+ assert.ok(pathway.includes("function calculateDCPower()"));
+ assert.ok(pathway.includes("(v*i).toFixed(2)"));
+ assert.ok(pathway.includes("resistance within the stated limits"));
+ assert.ok(pathway.includes('if(id==="eee")'));
+});
