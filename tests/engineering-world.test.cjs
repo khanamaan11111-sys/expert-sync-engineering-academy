@@ -239,3 +239,15 @@ test('full study backup v3 preserves readiness ratings and accepts v1 and v2',()
  assert.ok(directory.includes('expert-sync-project-readiness-v1-'));
  assert.ok(directory.includes('data.version>=2?data.scores[id]:null'));
 });
+
+test('all engineering pathways offer a downloadable presentation and branch-specific viva pack',()=>{
+ const pathway=fs.readFileSync('engineering-pathway.html','utf8');
+ assert.ok(pathway.includes('id="presentation-title"'));
+ assert.ok(pathway.includes('id="download-presentation-pack"'));
+ assert.ok(pathway.includes('expert-sync-"+id+"-presentation-viva-pack.txt'));
+ for(const branch of ['civil','eee','mechanical','cse','ece','chemical','aerospace'])assert.ok(pathway.includes(branch+':['));
+ for(const heading of ['Slide 1 — Title and project overview','Slide 8 — Conclusion and future improvements','VIVA PRACTICE QUESTIONS','HOW TO STRUCTURE AN ANSWER','PRESENTATION CHECKLIST'])assert.ok(pathway.includes(heading));
+ assert.ok(pathway.includes('PROJECT READINESS SELF-REVIEW'));
+ assert.ok(pathway.includes('evidenceKey="expert-sync-project-evidence-v1-"+id'));
+ assert.ok(pathway.includes('This is not a formal assessment'));
+});
