@@ -95,7 +95,7 @@ test('branch project notes are browser-local and downloadable',()=>{
  assert.ok(detail.includes('maxlength="10000"'));
  assert.ok(detail.includes('expert-sync-project-notes-v1-'));
  assert.ok(detail.includes('id="download-notes"'));
- assert.ok(detail.includes('Notes stay in this browser; they are not included in the progress JSON backup.'));
+ assert.ok(detail.includes('Notes stay in this browser and are included in the full study backup, but not the progress-only JSON backup.'));
 });
 
 test('full study backup includes validated progress and project notes',()=>{
@@ -210,6 +210,17 @@ test('branch pathway exports a self-reported project portfolio',()=>{
  assert.ok(pathway.includes('MY PROJECT NOTES'));
  assert.ok(pathway.includes('expert-sync-"+id+"-project-portfolio.txt'));
  assert.ok(pathway.includes('not a verified certificate'));
+ const scripts=[...pathway.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
+ for(const [,script] of scripts)assert.doesNotThrow(()=>new vm.Script(script));
+});
+
+test('guided project notes template protects existing notes and saves through input event',()=>{
+ const pathway=fs.readFileSync('engineering-pathway.html','utf8');
+ assert.ok(pathway.includes('id="notes-template"'));
+ assert.ok(pathway.includes('Replace them with the guided project template?'));
+ assert.ok(pathway.includes('notes.dispatchEvent(new Event("input",{bubbles:true}))'));
+ assert.ok(pathway.includes('7. Evidence or references to attach:'));
+ assert.ok(pathway.includes('included in the full study backup'));
  const scripts=[...pathway.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
  for(const [,script] of scripts)assert.doesNotThrow(()=>new vm.Script(script));
 });
