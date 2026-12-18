@@ -134,7 +134,7 @@ test('latest knowledge-check scores save locally and appear in directory',()=>{
  const scripts=[...quiz.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 });
 
-test('full study backup v2 includes quiz scores and restores v1 files',()=>{
+test('full study backup v3 includes quiz scores and restores older files',()=>{
  assert.ok(directory.includes('version:3,exportedAt:'));
  assert.ok(directory.includes('scores[id]={score:saved.score}'));
  assert.ok(directory.includes('![1,2].includes(data.version)'));
