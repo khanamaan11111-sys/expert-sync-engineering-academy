@@ -95,7 +95,7 @@ test('branch project notes are browser-local and downloadable',()=>{
  assert.ok(detail.includes('maxlength="10000"'));
  assert.ok(detail.includes('expert-sync-project-notes-v1-'));
  assert.ok(detail.includes('id="download-notes"'));
- assert.ok(detail.includes('Notes stay in this browser; they are not included in the progress JSON backup.'));
+ assert.ok(detail.includes('Notes stay in this browser and are included in the full study backup, but not the progress-only JSON backup.'));
 });
 
 test('full study backup includes validated progress and project notes',()=>{
