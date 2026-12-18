@@ -321,3 +321,18 @@ test("EEE lab calculates inductive and capacitive reactance plus series RLC impe
  assert.ok(pathway.includes("Operating near resonance."));
  assert.ok(pathway.includes('if(id==="eee")'));
 });
+
+test("EEE lab adds validated transformer, EMF, performance and DC motor calculators",()=>{
+ const pathway=fs.readFileSync("engineering-pathway.html","utf8");
+ for(const id of ["tx-primary-voltage","tx-primary-turns","tx-secondary-turns","tx-ratio-result","emf-frequency","emf-turns","emf-flux","emf-result","tx-input-power","tx-output-power","tx-no-load-voltage","tx-full-load-voltage","tx-performance-result","motor-voltage","motor-current","motor-resistance","motor-reference-speed","motor-reference-emf","motor-flux-ratio","motor-result"])assert.ok(pathway.includes('id="'+id+'"'));
+ assert.ok(pathway.includes("function calculateTransformerRatio()"));
+ assert.ok(pathway.includes("vp*ns/np"));
+ assert.ok(pathway.includes("function calculateTransformerEMF()"));
+ assert.ok(pathway.includes("4.44*f*n*mw/1000"));
+ assert.ok(pathway.includes("function calculateTransformerPerformance()"));
+ assert.ok(pathway.includes("(vnl-vfl)/vfl*100"));
+ assert.ok(pathway.includes("function calculateDCMotor()"));
+ assert.ok(pathway.includes("v-ia*ra"));
+ assert.ok(pathway.includes("nr*eb/er/phi"));
+ assert.ok(pathway.includes('if(id==="eee")'));
+});
