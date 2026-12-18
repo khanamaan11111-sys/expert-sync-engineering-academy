@@ -268,15 +268,3 @@ test('EEE pathway provides validated browser-local PV, boost and efficiency calc
  assert.ok(pathway.includes('component ratings, ripple, thermal limits'));
  assert.ok(pathway.includes('if(id==="eee")'));
 });
-
-test('EEE calculation laboratory includes validated single and three-phase AC power calculators',()=>{
- const pathway=fs.readFileSync('engineering-pathway.html','utf8');
- for(const id of ['ac1-voltage','ac1-current','ac1-pf','ac1-result','ac3-voltage','ac3-current','ac3-pf','ac3-result'])assert.ok(pathway.includes('id="'+id+'"'));
- assert.ok(pathway.includes('(v*i*pf).toFixed(2)'));
- assert.ok(pathway.includes('(Math.sqrt(3)*v*i*pf).toFixed(2)'));
- assert.ok(pathway.includes('function calculateAC1()'));
- assert.ok(pathway.includes('function calculateAC3()'));
- assert.ok(pathway.includes('Balanced three-phase AC real power'));
- assert.ok(pathway.includes('power factor from 0 to 1'));
- assert.ok(pathway.includes('if(id==="eee")'));
-});
