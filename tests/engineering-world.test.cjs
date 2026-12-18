@@ -308,3 +308,16 @@ test("EEE lab provides validated series, parallel and divider circuit calculator
  assert.ok(pathway.includes("total*r1/(r1+r2)"));
  assert.ok(pathway.includes("if(id==="+"\"eee\""+")"));
 });
+
+test("EEE lab calculates inductive and capacitive reactance plus series RLC impedance and resonance",()=>{
+ const pathway=fs.readFileSync("engineering-pathway.html","utf8");
+ for(const id of ["reactance-frequency","reactance-inductance","reactance-capacitance","reactance-result","rlc-resistance","rlc-frequency","rlc-inductance","rlc-capacitance","rlc-result"])assert.ok(pathway.includes('id="'+id+'"'));
+ assert.ok(pathway.includes("function calculateReactance()"));
+ assert.ok(pathway.includes("2*Math.PI*f*lm/1000"));
+ assert.ok(pathway.includes("1/(2*Math.PI*f*cu/1000000)"));
+ assert.ok(pathway.includes("function calculateRLC()"));
+ assert.ok(pathway.includes("Math.hypot(r,xl-xc)"));
+ assert.ok(pathway.includes("1/(2*Math.PI*Math.sqrt(l*c))"));
+ assert.ok(pathway.includes("Operating near resonance."));
+ assert.ok(pathway.includes('if(id==="eee")'));
+});
