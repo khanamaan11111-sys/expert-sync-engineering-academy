@@ -293,3 +293,18 @@ test("EEE laboratory includes validated Ohm's law and DC power calculators",()=>
  assert.ok(pathway.includes("resistance within the stated limits"));
  assert.ok(pathway.includes('if(id==="eee")'));
 });
+
+test("EEE lab provides validated series, parallel and divider circuit calculators",()=>{
+ const pathway=fs.readFileSync("engineering-pathway.html","utf8");
+ for(const id of ["series-r1","series-r2","series-r3","series-result","parallel-r1","parallel-r2","parallel-r3","parallel-result","divider-vin","divider-r1","divider-r2","divider-result","current-total","current-r1","current-r2","current-divider-result"])assert.ok(pathway.includes('id="'+id+'"'));
+ assert.ok(pathway.includes("function calculateSeries()"));
+ assert.ok(pathway.includes("r.reduce((a,b)=>a+b,0)"));
+ assert.ok(pathway.includes("function calculateParallel()"));
+ assert.ok(pathway.includes("1/r.reduce((sum,x)=>sum+1/x,0)"));
+ assert.ok(pathway.includes("function calculateDivider()"));
+ assert.ok(pathway.includes("v*r2/(r1+r2)"));
+ assert.ok(pathway.includes("function calculateCurrentDivider()"));
+ assert.ok(pathway.includes("total*r2/(r1+r2)"));
+ assert.ok(pathway.includes("total*r1/(r1+r2)"));
+ assert.ok(pathway.includes("if(id==="+"\"eee\""+")"));
+});
