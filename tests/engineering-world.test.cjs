@@ -137,7 +137,7 @@ test('latest knowledge-check scores save locally and appear in directory',()=>{
 test('full study backup v3 includes quiz scores and restores older files',()=>{
  assert.ok(directory.includes('version:3,exportedAt:'));
  assert.ok(directory.includes('scores[id]={score:saved.score}'));
- assert.ok(directory.includes('![1,2].includes(data.version)'));
+ assert.ok(directory.includes('![1,2,3].includes(data.version)'));
  assert.ok(directory.includes('data.version===2&&!validKeys(data.scores)'));
  assert.ok(directory.includes('localStorage.removeItem("expert-sync-quiz-score-v1-"+id)'));
  assert.ok(directory.includes('if(data.version===2){if(prepared[id].score===null)'));
